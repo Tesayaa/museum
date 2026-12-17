@@ -1,0 +1,22 @@
+# Пример для Nginx. Скопируйте директивы в server { ... } вашего сайта.
+# Путь к root должен указывать на папку, где лежит index.html.
+
+autoindex off;
+index index.html;
+
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; upgrade-insecure-requests" always;
+
+location ~* \.(?:webp|svg|css|js)$ {
+    add_header Cache-Control "public, max-age=604800, immutable";
+}
+
+location ~* \.html$ {
+    add_header Cache-Control "no-cache";
+}
+
+# После настройки HTTPS можно добавить:
+# add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;

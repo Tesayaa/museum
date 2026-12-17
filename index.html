@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Архивный каталог техники Второй мировой войны: броня, авиация, флот и артиллерия."
+    />
+    <title>Архив стали | Техника Второй мировой</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Playfair+Display:wght@600;700;800&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="images/script.js?v=photos-1" defer></script>
+    <script src="images/practice.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">К материалам архива</a>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Архив стали - главная">
+          <span class="brand-kicker">Центральное хранилище</span>
+          <span class="brand-name">Архив стали</span>
+        </a>
+        <span class="secret-stamp" aria-label="Гриф секретности">Секретно</span>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+          <i data-lucide="menu" aria-hidden="true"></i>
+          <span class="sr-only">Открыть меню</span>
+        </button>
+        <nav id="main-menu" class="main-nav" aria-label="Основная навигация">
+          <a class="active" href="index.html">Главная</a>
+          <a href="catalog.html?type=tanks">Танки</a>
+          <a href="catalog.html?type=aviation">Авиация</a>
+          <a href="catalog.html?type=fleet">Флот</a>
+          <a href="catalog.html?type=artillery">Артиллерия</a>
+          <a href="contact.html">Связь</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Фонд 1939-1945 / рассекречено</p>
+            <h1 id="hero-title">Техника Второй мировой войны</h1>
+            <p class="hero-text">
+              Полевая картотека машин, определявших ход войны: от бронетанковых колонн до
+              кораблей океанских флотов.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="catalog.html">
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                Открыть каталог
+              </a>
+              <a class="button button-quiet" href="#about">О фонде</a>
+            </div>
+          </div>
+          <figure class="hero-archive-photo">
+            <img
+              src="images/sherman.webp"
+              alt="Средний танк M4 Sherman"
+            />
+            <figcaption>M4 Sherman. Средний танк США.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="service-records" aria-labelledby="records-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Указатель фондов</p>
+              <h2 id="records-title">По родам техники</h2>
+            </div>
+            <a class="text-link" href="catalog.html">Весь каталог <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="archive-sections">
+            <a class="archive-section" href="catalog.html?type=tanks">
+              <span class="archive-index">Фонд 01</span>
+              <i data-lucide="military-helmet" aria-hidden="true"></i>
+              <h3>Танки</h3>
+              <p>Броня, огневая мощь и подвижность сухопутных войск.</p>
+            </a>
+            <a class="archive-section" href="catalog.html?type=aviation">
+              <span class="archive-index">Фонд 02</span>
+              <i data-lucide="plane" aria-hidden="true"></i>
+              <h3>Авиация</h3>
+              <p>Истребители, ставшие символами борьбы за превосходство в небе.</p>
+            </a>
+            <a class="archive-section" href="catalog.html?type=fleet">
+              <span class="archive-index">Фонд 03</span>
+              <i data-lucide="ship" aria-hidden="true"></i>
+              <h3>Флот</h3>
+              <p>Линкоры и морская мощь на главных театрах войны.</p>
+            </a>
+            <a class="archive-section" href="catalog.html?type=artillery">
+              <span class="archive-index">Фонд 04</span>
+              <i data-lucide="crosshair" aria-hidden="true"></i>
+              <h3>Артиллерия</h3>
+              <p>Орудия полевой поддержки и дальнего огневого поражения.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" aria-labelledby="guide-title">
+        <div class="container guide-layout">
+          <div>
+            <p class="eyebrow">Порядок работы с фондом</p>
+            <h2 id="guide-title">Как читать картотеку</h2>
+          </div>
+          <ol>
+            <li>Выберите род техники в навигации или каталоге.</li>
+            <li>Уточните страну и параметры через фильтры.</li>
+            <li>Отметьте нужные экземпляры для сопоставления.</li>
+          </ol>
+          <ul>
+            <li>Краткие технические характеристики</li>
+            <li>Архивные фотодокументы</li>
+            <li>Ссылки на первоисточники</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="about-title">
+        <div class="container about-layout">
+          <div class="file-tab" aria-hidden="true">Дело № 1945-А</div>
+          <div>
+            <p class="eyebrow">Пояснительная записка</p>
+            <h2 id="about-title">О проекте</h2>
+          </div>
+          <p class="typewriter-text">
+            «Архив стали» - учебный музейный проект о технике стран-участниц Второй мировой
+            войны. Каждая карточка содержит краткую справку и сопоставимые характеристики.
+            Каталог не претендует на полный реестр: это аккуратно отобранная стартовая картотека
+            для исследования, сравнения и дальнейшего расширения.
+          </p>
+          <dl class="archive-meta">
+            <div><dt>Период</dt><dd><time datetime="1939">1939</time>-<time datetime="1945">1945</time></dd></div>
+            <div><dt>Разделы</dt><dd>4 фонда</dd></div>
+            <div><dt>Статус</dt><dd>Открытый доступ</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="media-section" aria-labelledby="media-title">
+        <div class="container media-layout">
+          <div>
+            <p class="eyebrow">Кинохроника</p>
+            <h2 id="media-title">Техника в движении</h2>
+            <p>Короткий документальный материал о самом массовом танке Второй мировой войны.</p>
+          </div>
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/8BxXApcfCNU"
+              title="Документальное видео о танке Т-34"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <span class="brand-name">Архив стали</span>
+          <p>Учебный проект по интернет-технологиям.</p>
+        </div>
+        <address>
+          Связь с составителем:<br />
+          <a href="https://t.me/hellomythugg" target="_blank" rel="noopener noreferrer">Telegram @hellomythugg</a>
+        </address>
+        <a class="text-link" href="sources.html">Источники изображений <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </footer>
+  </body>
+</html>

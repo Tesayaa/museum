@@ -1,0 +1,29 @@
+# Базовая защита статического сайта «Архив стали» для Apache.
+# Файл должен находиться рядом с index.html в public_html или document root.
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  # Запрещаем MIME-sniffing, встраивание сайта и передачу полного URL-реферера.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # Разрешены только собственные ресурсы, Google Fonts, иконки Lucide и YouTube-видео.
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; upgrade-insecure-requests"
+
+  # Включайте HSTS только после выпуска SSL-сертификата и проверки HTTPS.
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Кэшируем неизменяемые изображения и стили, но не HTML-страницы.
+  <FilesMatch "\.(?:webp|svg|css|js)$">
+    Header set Cache-Control "public, max-age=604800, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(?:html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
